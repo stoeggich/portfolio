@@ -2480,7 +2480,7 @@ public class TradeRepublicPDFExtractor extends AbstractPDFExtractor
                                                         .attributes("date", "note", "year", "amount", "currency", "amountAfter", "currencyAfter") //
                                                         .match("^(?<date>[\\d]{2} [\\p{L}]{3,4}([\\.]{1})?)[\\s](?<note>.*), [\\.,\\d]+ (\\p{Sc}|[A-Z]{3}).*$") //
                                                         .match("^Kartentransaktion (?<amount>[\\.,\\d]+) (?<currency>\\p{Sc}) (?<amountAfter>[\\.,\\d]+) (?<currencyAfter>\\p{Sc})$") //
-                                                        .match("^(?<year>[\\d]{4}) [\\.,\\d]+, .*$") //
+                                                        .match("^(?<year>[\\d]{4}) (?:ECB rate: |rate: )?[\\.,\\d]+, .*$") //
                                                         .assign((t, v) -> {
                                                             var context = type.getCurrentContext();
                                                             var amountAfter = Money.of(asCurrencyCode(v.get("currencyAfter")), asAmount(v.get("amountAfter")));
